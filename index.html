@@ -4,7 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>برنامه و ژورنال تریدر</title>
-<meta name="theme-color" content="#14202b">
+<meta name="theme-color" content="#09120e">
+<meta name="description" content="برنامه و ژورنال تریدر؛ مدیریت روتین روزانه، نظم معاملاتی، ژورنال و گزارش در یک PWA فارسی و آفلاین‌محور.">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Life & Trading Assistant | برنامه و ژورنال تریدر">
+<meta property="og:description" content="برنامه‌ریزی روزانه و نظم معاملاتی در یک فضای ساده، سریع و فارسی.">
+<meta property="og:image" content="icon-512.png">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -54,10 +60,88 @@ body{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:contain}
 input[type=time],input[type=file]{width:100%;font:inherit;color:var(--ink)}
 .bn[hidden]{display:none}
 </style>
+
+<style id="brand-refresh">
+:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{
+ --bg:#080f12;--sf:#111d20;--ink:#eaf3ec;--mute:#9aada2;--ln:#293b35;
+ --A:#76B900;--C:#2a3931;--now:#ff7166;--ok:#7bd88f;--bad:#ff786e;
+ color-scheme:dark;
+}
+html{background:#080f12}
+body{max-width:1040px;padding:22px 24px 64px;background:radial-gradient(ellipse at 85% 0%,rgba(118,185,0,.10),transparent 34%),linear-gradient(180deg,#0b1416 0%,#080f12 55%,#080f12 100%);min-height:100vh}
+body::before{background:#080f12}
+.app-header{display:flex;align-items:center;gap:16px;padding:18px 20px;border:1px solid rgba(118,185,0,.22);border-radius:20px;background:linear-gradient(125deg,rgba(20,39,34,.98),rgba(14,25,29,.96));box-shadow:0 18px 50px rgba(0,0,0,.22);position:relative;overflow:hidden}
+.app-header::after{content:"";position:absolute;width:260px;height:260px;border:1px solid rgba(118,185,0,.12);border-radius:50%;inset-inline-end:-110px;top:-160px;box-shadow:0 0 0 28px rgba(118,185,0,.025),0 0 0 58px rgba(118,185,0,.02);pointer-events:none}
+.brand-mark{width:54px;height:54px;flex:none;display:grid;place-items:center;border-radius:16px;background:rgba(118,185,0,.13);border:1px solid rgba(118,185,0,.4);color:#a3e635}
+.brand-mark svg{width:34px;height:34px}
+.brand-copy{min-width:0;flex:1}
+.brand-copy .eyebrow{display:block;color:#a3e635;font:700 10px/1.4 Inter,Arial,sans-serif;letter-spacing:2px;direction:ltr;text-align:right}
+h1{font-size:clamp(19px,3vw,25px);margin:3px 0 0;letter-spacing:-.3px}
+.brand-copy .sub{font-size:12px;margin-top:2px}
+.local-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:999px;background:rgba(118,185,0,.09);border:1px solid rgba(118,185,0,.2);color:#b9d9a0;font-size:11px;white-space:nowrap}
+.local-pill i{width:7px;height:7px;border-radius:50%;background:#76b900;box-shadow:0 0 10px #76b900}
+.market-caption{margin:10px 4px 4px;color:var(--mute);font-size:12px}
+nav{margin:14px 0 18px;padding:7px;gap:5px;border:1px solid var(--ln);border-radius:15px;background:rgba(14,25,28,.92);backdrop-filter:blur(16px);box-shadow:0 10px 28px rgba(0,0,0,.16)}
+nav button{border:1px solid transparent;border-radius:10px;padding:9px 15px;color:var(--mute);transition:background .18s ease,color .18s ease,border-color .18s ease}
+nav button:hover{background:rgba(118,185,0,.08);color:var(--ink)}
+nav button[aria-selected=true]{background:linear-gradient(135deg,#8bd31a,#76b900);border-color:#9be52b;color:#10180b;box-shadow:0 4px 14px rgba(118,185,0,.22);font-weight:800}
+h2{font-size:16px;margin:24px 2px 10px;display:flex;align-items:center;gap:8px}
+h2::before{content:"";width:4px;height:17px;border-radius:5px;background:var(--A);display:inline-block}
+.box{border-radius:16px;padding:16px 18px;background:linear-gradient(145deg,rgba(19,32,34,.98),rgba(15,26,29,.98));border-color:rgba(151,180,159,.13);box-shadow:0 10px 30px rgba(0,0,0,.13)}
+.row{background:rgba(17,29,32,.95);padding:10px 14px;border-color:rgba(151,180,159,.10)}
+.row:first-child,.row:last-child{border-radius:12px}
+.row.cur{background:rgba(118,185,0,.12)}
+.bn{border-radius:12px;padding:10px 14px;background:rgba(17,29,32,.9);border-color:rgba(151,180,159,.15)}
+.bn.warn{border-color:rgba(230,174,53,.55);background:rgba(230,174,53,.07)}
+.bn.stop{border-color:rgba(255,113,102,.55);background:rgba(255,113,102,.07)}
+button{border-radius:10px;padding:8px 14px;border-color:#34483f;background:#152321;transition:transform .15s ease,border-color .15s ease,background .15s ease}
+button:hover{border-color:rgba(118,185,0,.55);background:#1a2b25}
+button:active{transform:translateY(1px)}
+button.pri{background:linear-gradient(135deg,#8bd31a,#76b900);border-color:#8bd31a;color:#10180b;box-shadow:0 5px 15px rgba(118,185,0,.15)}
+button.pri:hover{background:#9be52b}
+select,input[type=number],input[type=text],input[type=time],textarea{background:#0c1719;border-color:#30443b;border-radius:10px;padding:9px 11px}
+select:focus, input:focus,textarea:focus{border-color:var(--A);box-shadow:0 0 0 3px rgba(118,185,0,.12);outline:none}
+input[type=checkbox]{accent-color:#76b900}
+table{border-collapse:separate;border-spacing:0}
+th{background:#172723}
+th:first-child{border-radius:8px 0 0 8px}th:last-child{border-radius:0 8px 8px 0}
+td,th{padding:9px 10px;border-bottom:1px solid rgba(151,180,159,.12)}
+.st div{background:#0c1719;border:1px solid rgba(151,180,159,.08);border-radius:11px;padding:10px 4px}
+.st b{color:#b8e77b}
+.pg{color:#a3e635}
+a{color:#a3e635}
+a:hover{color:#d0ff89}
+:focus-visible{outline:2px solid #a3e635;outline-offset:3px}
+#toast{position:sticky;top:8px;z-index:9;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+@media(min-width:760px){
+ body{padding-inline:32px}
+ #s0 .box[aria-live]{padding:22px 24px}
+ .clock{font-size:42px}
+ .fg{gap:12px}
+ .box{padding:18px 20px}
+}
+@media(max-width:600px){
+ body{padding:12px 12px 48px}
+ .app-header{padding:13px 12px;gap:11px;border-radius:16px}
+ .brand-mark{width:44px;height:44px;border-radius:13px}
+ .brand-mark svg{width:28px;height:28px}
+ .brand-copy .eyebrow{font-size:8px;letter-spacing:1.4px}
+ .brand-copy .sub{font-size:11px}
+ .local-pill{font-size:10px;padding:6px 8px}
+ nav{top:env(safe-area-inset-top,0px);border-radius:12px}
+ nav button{min-width:70px;padding:8px 10px}
+ .box{padding:13px 13px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
 </head>
 <body>
-<h1>برنامه و ژورنال تریدر</h1>
-<p class="sub">فعلاً فقط XAUUSD · همه ساعت‌ها به وقت تهران · سرور بروکر قابل تنظیم</p>
+<header class="app-header">
+ <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M7 33 17 22l8 7 16-18" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 11h10v10" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+ <div class="brand-copy"><span class="eyebrow">LIFE &amp; TRADING ASSISTANT</span><h1>برنامه و ژورنال تریدر</h1><p class="sub">روتین هوشمند · نظم معاملاتی · مرور عملکرد</p></div>
+ <span class="local-pill"><i></i> ذخیره محلی</span>
+</header>
+<p class="market-caption">فعلاً فقط XAUUSD · همه ساعت‌ها به وقت تهران · سرور بروکر قابل تنظیم</p>
 <div class="bn warn" id="toast" role="alert" hidden></div>
 <nav role="tablist" id="nav"></nav>
 
@@ -465,7 +549,7 @@ $('q_ic').onclick=()=>{const c=rcfg(),today_=dk(Date.now()),M=new Map();
   L.push('BEGIN:VEVENT','UID:tj-'+x[0]+'-'+x[1]+'-'+h+'@local','DTSTAMP:'+today_.replace(/-/g,'')+'T000000Z','DTSTART;TZID=Asia/Tehran:'+f(first,x[0]),'DTEND;TZID=Asia/Tehran:'+f(first,x[1]),'RRULE:FREQ=WEEKLY;BYDAY='+d.map(i=>BY[i]).join(','),title);
   if(x[4])L.push(fold('DESCRIPTION:'+esc(x[4])));L.push('BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:PT0M',title.replace('SUMMARY','DESCRIPTION'),'END:VALARM','END:VEVENT')});
  L.push('END:VCALENDAR');$('q_ics').value=L.join('\r\n');$('q_ics').select()};
-const _al=alerts;alerts=function(){_al();const m=nowM(),d=dk(Date.now());RB.forEach(x=>{const k=d+'r'+x[0]+x[2];if(x[0]%1440===m&&!FD[k]){FD[k]=1;note('شروع: '+x[2])}})};
+const _al=alerts;alerts=function(){_al();const m=nowM(),d=dk(Date.now());RB.forEach(x=>{const k=d+'r'+x[0]+x[2];const fitness=/ورزش|بدنسازی|تمرین|پیاده‌روی|کشش/.test(x[2]);const tradingWindow=!CLOSED&&((m>=W1&&m<W2)||(m>=W3&&m<W5));if(fitness&&tradingWindow)return;if(x[0]%1440===m&&!FD[k]){FD[k]=1;note('شروع: '+x[2])}})};
 const KEY=/^(journal|cfg|open|tp|nw|lp|rtc|c[12]|c[0345]\d{4}-\d\d-\d\d|rtd\d{4}-\d\d-\d\d|im\d+_[01])$/;
 const keys=()=>Object.keys(localStorage).filter(k=>KEY.test(k));
 function save(name,type,text){const a=mk('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
@@ -490,5 +574,9 @@ $('o_no').onclick=()=>{cfg.obx=1;sto('cfg',cfg);$('ob').hidden=true};
 $('o_go').onclick=()=>{cfg.name=$('o_n').value.trim().slice(0,30);cfg.bm=$('o_b').value;cfg.obx=1;sto('cfg',cfg);sto('rtc',Object.assign(rcfg(),{w:$('o_w').value,s:$('o_s').value,t:$('o_t').value}));location.reload()};
 cfgUI();ev();tpUI();tick();pull();setInterval(tick,30000);render();rO();
 </script>
+<footer class="app-footer" style="margin-top:30px;padding:18px 8px;text-align:center;border-top:1px solid var(--ln);color:var(--mute);font-size:12px">
+ <strong style="color:var(--ink)">Life &amp; Trading Assistant</strong> · ساخته‌شده توسط <a href="https://github.com/kian-irani" target="_blank" rel="noopener">Kian Irani</a><br>
+ <a href="https://github.com/kian-irani/trader-apk-project" target="_blank" rel="noopener">کد منبع</a> · <a href="https://t.me/kian_irani_cdn_f" target="_blank" rel="noopener">کانال تلگرام</a> · <a href="https://t.me/Kian_irani_t" target="_blank" rel="noopener">پشتیبانی</a>
+</footer>
 </body>
 </html>
